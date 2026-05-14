@@ -1,1104 +1,545 @@
+
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>A-Level IT Extended Essay Writing Guide</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <style>
-    /* Design tokens (trimmed for this guide) */
-    :root {
-      --text-xs:   clamp(0.75rem,  0.7rem  + 0.25vw, 0.875rem);
-      --text-sm:   clamp(0.875rem, 0.8rem  + 0.35vw, 1rem);
-      --text-base: clamp(1rem,     0.95rem + 0.25vw, 1.125rem);
-      --text-lg:   clamp(1.125rem, 1rem    + 0.75vw, 1.5rem);
-      --text-xl:   clamp(1.5rem,   1.2rem  + 1.25vw, 2.25rem);
-      --text-2xl:  clamp(2rem,     1.2rem  + 2.5vw,  3.5rem);
-      --text-3xl:  clamp(2.5rem,   1rem    + 4vw,    5rem);
-      --space-1:  0.25rem;  --space-2: 0.5rem;   --space-3: 0.75rem;
-      --space-4:  1rem;     --space-5: 1.25rem;  --space-6: 1.5rem;
-      --space-8:  2rem;     --space-10: 2.5rem;  --space-12: 3rem;
-      --space-16: 4rem;     --space-20: 5rem;    --space-24: 6rem;
-      --color-bg: #f7f6f2;           --color-surface: #fbfbf9;
-      --color-surface-2: #f3f0ec;    --color-border: #d4d1ca;
-      --color-text: #26241d;         --color-text-muted: #6f6d67;
-      --color-primary: #01696f;      --color-primary-soft: #e0ecec;
-      --color-accent: #d19900;       --radius-md: 0.5rem;
-      --radius-lg: 0.75rem;         --radius-pill: 999px;
-      --shadow-sm: 0 1px 2px rgba(0,0,0,0.08);
-      --shadow-md: 0 10px 25px rgba(0,0,0,0.08);
-      --content-default: 960px;
-      --transition-fast: 180ms cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; text-size-adjust: none; }
-    body {
-      min-height: 100vh;
-      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: var(--text-base);
-      line-height: 1.6;
-      color: var(--color-text);
-      background: radial-gradient(circle at top left, #ffffff 0, #f7f6f2 45%, #edeae5 100%);
-    }
-    img, svg { max-width: 100%; display: block; }
-    h1, h2, h3, h4 { line-height: 1.1; text-wrap: balance; }
-    p { max-width: 72ch; text-wrap: pretty; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mock Exam Paper: Pearson Edexcel IAL Information Technology Unit 2</title>
+    <style>
+        /* Base Styling */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #525659;
+            margin: 0;
+            padding: 20px 0;
+        }
 
-    /* Layout */
-    .page-shell {
-      max-width: var(--content-default);
-      margin: 0 auto;
-      padding: var(--space-8) var(--space-4) var(--space-16);
-    }
-    header.hero {
-      margin-bottom: var(--space-10);
-      display: grid;
-      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-      gap: var(--space-8);
-      align-items: center;
-    }
-    @media (max-width: 900px) {
-      header.hero { grid-template-columns: minmax(0,1fr); }
-    }
-    .hero-title {
-      font-family: 'Instrument Serif', 'Georgia', serif;
-      font-size: var(--text-3xl);
-      letter-spacing: -0.03em;
-      margin-bottom: var(--space-4);
-    }
-    .hero-kicker {
-      font-size: var(--text-sm);
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      color: var(--color-accent);
-      margin-bottom: var(--space-2);
-    }
-    .hero-lede { color: var(--color-text-muted); margin-bottom: var(--space-4); }
+        /* Page Layout */
+        .page {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 850px;
+            margin: 0 auto 30px auto; /* Centers the page horizontally and adds bottom margin */
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+            padding: 40px 50px;
+            box-sizing: border-box;
+            position: relative;
+        }
 
-    .hero-card {
-      background: rgba(255,255,255,0.85);
-      border-radius: 1.5rem;
-      padding: var(--space-6);
-      box-shadow: var(--shadow-md);
-      border: 1px solid rgba(0,0,0,0.04);
-      backdrop-filter: blur(16px);
-    }
-    .hero-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-2);
-      padding: 0.25rem 0.75rem;
-      border-radius: var(--radius-pill);
-      background: var(--color-primary-soft);
-      color: var(--color-primary);
-      font-size: var(--text-xs);
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      margin-bottom: var(--space-4);
-    }
-    .hero-pill span.dot {
-      width: 0.5rem;
-      height: 0.5rem;
-      border-radius: 999px;
-      background: var(--color-primary);
-    }
+        /* Typography */
+        h1, h2, h3, h4, p {
+            color: #000;
+        }
 
-    /* Slide grid */
-    .slides-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: var(--space-6);
-      margin-bottom: var(--space-12);
-    }
-    .slide-card {
-      background: var(--color-surface);
-      border-radius: var(--radius-lg);
-      padding: var(--space-4) var(--space-4) var(--space-5);
-      border: 1px solid var(--color-border);
-      box-shadow: var(--shadow-sm);
-      position: relative;
-      overflow: hidden;
-    }
-    .slide-label {
-      font-size: var(--text-xs);
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: var(--color-text-muted);
-      margin-bottom: var(--space-2);
-    }
-    .slide-heading { font-size: var(--text-lg); margin-bottom: var(--space-2); }
-    .slide-tag {
-      position: absolute;
-      inset-block-start: 0.75rem;
-      inset-inline-end: 0.75rem;
-      background: #fdf7e8;
-      color: #8a5b00;
-      font-size: var(--text-xs);
-      padding: 0.15rem 0.6rem;
-      border-radius: var(--radius-pill);
-      border: 1px solid rgba(138,91,0,0.15);
-    }
+        h1.exam-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
 
-    .key-phrase {
-      font-family: 'Instrument Serif', 'Georgia', serif;
-      font-size: var(--text-lg);
-      padding: var(--space-3) var(--space-4);
-      border-radius: var(--radius-lg);
-      background: linear-gradient(135deg, #fff, #f5efe1);
-      border: 1px dashed rgba(0,0,0,0.12);
-      margin-block: var(--space-4);
-    }
+        h2.exam-subtitle {
+            font-size: 18px;
+            font-weight: normal;
+            margin-bottom: 20px;
+        }
 
-    .chips-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-2);
-      margin-top: var(--space-3);
-    }
-    .chip {
-      padding: 0.2rem 0.75rem;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--color-border);
-      background: rgba(255,255,255,0.8);
-      font-size: var(--text-xs);
-    }
+        .instructions-box {
+            border: 2px solid #000;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
 
-    /* Sections */
-    section {
-      margin-bottom: var(--space-16);
-      scroll-margin-top: var(--space-16);
-    }
-    section > header {
-      margin-bottom: var(--space-4);
-    }
-    section > header p { color: var(--color-text-muted); }
-    .section-kicker {
-      font-size: var(--text-xs);
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      color: var(--color-accent);
-      margin-bottom: var(--space-1);
-    }
-    .section-title {
-      font-family: 'Instrument Serif', 'Georgia', serif;
-      font-size: var(--text-2xl);
-      letter-spacing: -0.03em;
-    }
+        .instructions-box h3 {
+            margin-top: 0;
+            font-size: 16px;
+        }
 
-    /* Two-column content */
-    .two-col {
-      display: grid;
-      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-      gap: var(--space-6);
-      align-items: flex-start;
-    }
-    @media (max-width: 900px) {
-      .two-col { grid-template-columns: minmax(0,1fr); }
-    }
+        .instructions-box ul {
+            margin-bottom: 0;
+            padding-left: 20px;
+        }
 
-    .callout {
-      border-radius: var(--radius-lg);
-      padding: var(--space-4);
-      background: linear-gradient(135deg, #ffffff, #edf5f5);
-      border: 1px solid rgba(0,0,0,0.06);
-    }
-    .callout-title { font-weight: 600; margin-bottom: var(--space-2); }
+        /* Question Layout */
+        .question-container {
+            display: flex;
+            margin-bottom: 20px;
+        }
 
-    .step-list { list-style: none; display: grid; gap: var(--space-3); }
-    .step-item {
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
-      gap: var(--space-3);
-      align-items: flex-start;
-    }
-    .step-num {
-      width: 1.9rem; height: 1.9rem;
-      border-radius: 0.75rem;
-      background: var(--color-primary-soft);
-      display: flex; align-items: center; justify-content: center;
-      font-size: var(--text-sm);
-      font-weight: 600;
-      color: var(--color-primary);
-    }
+        .q-number {
+            font-weight: bold;
+            width: 30px;
+            flex-shrink: 0;
+            font-size: 16px;
+        }
 
-    .essay-box {
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--color-border);
-      padding: var(--space-4);
-      background: #fff;
-      margin-top: var(--space-3);
-    }
-    .essay-box-header {
-      display: flex;
-      justify-content: space-between;
-      gap: var(--space-3);
-      font-size: var(--text-sm);
-      color: var(--color-text-muted);
-      margin-bottom: var(--space-2);
-      flex-wrap: wrap;
-    }
-    .essay-label {
-      padding: 0.1rem 0.65rem;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--color-border);
-      background: var(--color-surface);
-      font-size: var(--text-xs);
-    }
+        .q-content {
+            flex-grow: 1;
+            font-size: 15px;
+        }
 
-    .code-block {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-      font-size: var(--text-sm);
-      background: #101522;
-      color: #f5f5f7;
-      padding: var(--space-4);
-      border-radius: var(--radius-lg);
-      border: 1px solid rgba(255,255,255,0.08);
-      overflow-x: auto;
-      box-shadow: 0 16px 30px rgba(0,0,0,0.3);
-    }
-    .code-tag { color: #7ae4ff; }
-    .code-comment { color: #8891aa; font-style: italic; }
-    .code-key { color: #ffdd8a; }
-    .code-mark { color: #a5e075; }
+        .marks {
+            float: right;
+            font-weight: bold;
+            margin-top: 5px;
+        }
 
-    /* Table */
-    table { border-collapse: collapse; width: 100%; font-size: var(--text-sm); }
-    th, td {
-      border: 1px solid var(--color-border);
-      padding: 0.5rem 0.75rem;
-      text-align: left;
-      vertical-align: top;
-    }
-    th { background: #f1eee7; font-weight: 600; }
+        /* Input Areas */
+        textarea.answer-box {
+            width: 100%;
+            border: 1px solid transparent; /* Hides standard border */
+            padding: 0 5px;
+            font-family: inherit;
+            font-size: 15px;
+            resize: vertical;
+            margin-top: 10px;
+            box-sizing: border-box;
+            /* Creates the exam-style dotted writing lines */
+            background: repeating-linear-gradient(
+                to bottom,
+                transparent,
+                transparent 29px,
+                #888 30px
+            );
+            line-height: 30px;
+        }
 
-    /* Sticky mini-nav */
-    .sticky-nav {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      backdrop-filter: blur(12px);
-      background: linear-gradient(to bottom, rgba(247,246,242,0.96), rgba(247,246,242,0.9), transparent);
-      padding-block: var(--space-2);
-      margin-bottom: var(--space-4);
-      border-bottom: 1px solid rgba(0,0,0,0.05);
-    }
-    .sticky-nav-inner {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-2);
-      align-items: center;
-      justify-content: space-between;
-    }
-    .nav-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-    .nav-chips a {
-      text-decoration: none;
-      color: var(--color-text-muted);
-      font-size: var(--text-xs);
-      padding: 0.25rem 0.75rem;
-      border-radius: var(--radius-pill);
-      border: 1px solid transparent;
-      background: rgba(255,255,255,0.9);
-      transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
-    }
-    .nav-chips a:hover {
-      border-color: var(--color-primary);
-      color: var(--color-primary);
-      transform: translateY(-1px);
-    }
+        textarea.answer-box:focus {
+            outline: 1px solid #000;
+            background: #fafafa;
+        }
+        
+        textarea.code-box {
+            width: 100%;
+            border: 1px solid #000;
+            background-color: #fcfcfc;
+            font-family: 'Courier New', Courier, monospace;
+            padding: 10px;
+            font-size: 14px;
+            min-height: 150px;
+            resize: vertical;
+            margin-top: 10px;
+            box-sizing: border-box;
+        }
 
-    /* Slide-counter style labels */
-    .slide-counter {
-      font-size: var(--text-xs);
-      color: var(--color-text-muted);
-      margin-top: var(--space-2);
-    }
+        /* Code Snippets */
+        pre {
+            background-color: #f4f4f4;
+            border: 1px solid #ddd;
+            padding: 10px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            border-radius: 4px;
+        }
 
-    .level-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.25rem;
-      padding: 0.15rem 0.6rem;
-      border-radius: var(--radius-pill);
-      font-size: var(--text-xs);
-      border: 1px solid var(--color-border);
-      background: #fff7f2;
-      color: #8a5b00;
-    }
+        .figure-label {
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
 
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-4); }
+        /* Section Dividers */
+        .section-header {
+            text-align: center;
+            margin: 20px 0 40px 0;
+            border-top: 2px solid #000;
+            border-bottom: 2px solid #000;
+            padding: 10px 0;
+        }
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.1rem 0.5rem;
-      font-size: var(--text-xs);
-      border-radius: var(--radius-pill);
-      background: var(--color-primary-soft);
-      color: var(--color-primary);
-      margin-right: 0.25rem;
-    }
+        .section-header h2 {
+            margin: 0;
+            font-size: 20px;
+        }
 
-    .mini-list { list-style: none; padding-left: 0; }
-    .mini-list li::before {
-      content: "•";
-      margin-right: 0.4rem;
-      color: var(--color-primary);
-    }
+        .turn-over {
+            text-align: right;
+            font-style: italic;
+            font-weight: bold;
+            margin-top: 40px;
+        }
+        
+        /* Specific Utilities */
+        .mock-up-box {
+            border: 2px solid #000;
+            padding: 20px;
+            margin-bottom: 20px;
+            background-color: #f9f9f9;
+        }
 
-    footer {
-      margin-top: var(--space-20);
-      font-size: var(--text-xs);
-      color: var(--color-text-muted);
-      text-align: center;
-    }
-  </style>
+        .mock-up-box h3 {
+            margin-top: 0;
+        }
+
+        .flex-row {
+            display: flex;
+            justify-content: space-between;
+        }
+    </style>
 </head>
 <body>
-  <div class="page-shell">
-    <header class="hero" id="top">
-      <div>
-        <div class="hero-kicker">A-level & International A-level IT</div>
-        <h1 class="hero-title">Mastering levels-based extended essay questions</h1>
-        <p class="hero-lede">
-          A scrollable, slide-style guide to help you move from short, list-like answers
-          to confident Level 3 essays in IT exams.
-        </p>
-        <p>
-          Use this guide to plan, write and self-mark your 6–12 mark extended answers. Each “slide” shows you what to write,
-          how to structure it, and which phrases you can safely reuse across topics.
-        </p>
-        <div class="chips-row" style="margin-top: var(--space-4);">
-          <span class="chip">Levels-based marking</span>
-          <span class="chip">Assessment &amp; evaluation</span>
-          <span class="chip">Re-usable templates</span>
-          <span class="chip">Website testing example</span>
-        </div>
-      </div>
-      <aside>
-        <div class="hero-card">
-          <div class="hero-pill"><span class="dot"></span> Study-guide layout</div>
-          <h2 style="font-size: var(--text-xl); margin-bottom: var(--space-3);">How to use this page</h2>
-          <ol class="mini-list" style="margin-bottom: var(--space-3);">
-            <li>Skim the coloured “slides” first to see the big picture.</li>
-            <li>Pick one topic (e.g., website testing) and follow the scaffold step by step.</li>
-            <li>Adapt the template phrases to other topics: networking, security, databases and more.</li>
-          </ol>
-          <p style="font-size: var(--text-sm); color: var(--color-text-muted);">
-            Think of each card below as a slide in a lesson. You can revise in order from top to bottom
-            or jump via the mini-navigation.
-          </p>
-        </div>
-      </aside>
-    </header>
 
-    <nav class="sticky-nav">
-      <div class="sticky-nav-inner">
-        <span style="font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.18em; color: var(--color-text-muted);">
-          Quick jump
-        </span>
-        <div class="nav-chips">
-          <a href="#levels">Levels &amp; what they mean</a>
-          <a href="#anatomy">Anatomy of a 9-mark answer</a>
-          <a href="#scaffolds">Paragraph scaffolds</a>
-          <a href="#testing">Website testing worked example</a>
-          <a href="#other-topics">Other IT topics</a>
-          <a href="#checklist">Exam checklist</a>
-        </div>
-      </div>
-    </nav>
-
-    <!-- SECTION 1: Levels-based marking overview -->
-    <section id="levels">
-      <header>
-        <div class="section-kicker">Section 1</div>
-        <h2 class="section-title">Understanding levels-based marking</h2>
-        <p>Examiners don’t tick separate mark points; they judge which level your answer fits best, then choose a mark within that level.</p>
-      </header>
-
-      <div class="slides-grid">
-        <article class="slide-card">
-          <div class="slide-label">Slide 1</div>
-          <h3 class="slide-heading">What are “levels”?</h3>
-          <p>
-            In many A-level IT papers, extended questions (6–12 marks) use a <strong>levels-based mark scheme</strong> rather than discrete ticks.
-            Responses are grouped into Level 1, Level 2, Level 3 based on overall quality.
-          </p>
-          <p class="slide-counter">Target: know which features belong in each level.</p>
-        </article>
-
-        <article class="slide-card">
-          <div class="slide-label">Slide 2</div>
-          <h3 class="slide-heading">Typical level descriptors</h3>
-          <ul class="mini-list">
-            <li><strong>Level 1 (1–3)</strong> – limited understanding, mainly description, weak or no judgement.</li>
-            <li><strong>Level 2 (4–6)</strong> – some explanation, partial assessment, some use of evidence/examples.</li>
-            <li><strong>Level 3 (7–9)</strong> – thorough understanding, developed and balanced assessment, clear evidence supporting judgements.</li>
-          </ul>
-          <p class="slide-counter">Aim: make your work <em>look and sound</em> like Level 3.</p>
-        </article>
-
-        <article class="slide-card">
-          <div class="slide-label">Slide 3</div>
-          <h3 class="slide-heading">The “best-fit” idea</h3>
-          <p>
-            Examiners use a <strong>best-fit</strong> approach: they decide which level overall description matches your answer best, then choose high/mid/low within that level.
-          </p>
-          <p>
-            That means one brilliant paragraph cannot “rescue” an answer that is mostly Level 1. You must be consistently developed.
-          </p>
-        </article>
-
-        <article class="slide-card">
-          <div class="slide-label">Slide 4</div>
-          <h3 class="slide-heading">What Level 3 looks like</h3>
-          <ul class="mini-list">
-            <li>Clear structure (introduction, main body, conclusion).</li>
-            <li>Each paragraph: <strong>what</strong> the method is, <strong>how</strong> it works, <strong>why</strong> it matters.</li>
-            <li><strong>Assessment</strong>: strengths, limitations, comparisons, and a reasoned overall judgement.</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="callout">
-        <div class="callout-title">Key principle</div>
-        <p>
-          You move up the levels not by mentioning more methods, but by <strong>developing</strong> your explanation and evaluation of the methods you choose.
-        </p>
-      </div>
-    </section>
-
-    <!-- SECTION 2: Anatomy of a 9-mark essay -->
-    <section id="anatomy">
-      <header>
-        <div class="section-kicker">Section 2</div>
-        <h2 class="section-title">Anatomy of a 9-mark IT essay</h2>
-        <p>Here is a generic shape you can adapt to almost any “Assess / Evaluate / Discuss” IT question.</p>
-      </header>
-
-      <div class="two-col">
-        <div>
-          <ol class="step-list">
-            <li class="step-item">
-              <div class="step-num">1</div>
-              <div>
-                <strong>Introduction (1 short paragraph)</strong>
-                <p>
-                  Rephrase the question, briefly define the key topic, and state which methods/points you will focus on.
-                </p>
-                <div class="key-phrase">
-                  <strong>Template opener</strong><br>
-                  “In order to ensure that <em>[system/website/topic]</em> is effective, organisations use several methods, including
-                  <em>[Method A]</em> and <em>[Method B]</em>. These methods differ in how they are carried out and the types of problems they detect.”
-                </div>
-              </div>
-            </li>
-
-            <li class="step-item">
-              <div class="step-num">2</div>
-              <div>
-                <strong>Method 1 paragraph (2–3 sentences explanation + 2–3 sentences assessment)</strong>
-                <p>
-                  Explain clearly what the method is and how it works in context, then assess strengths and limitations.
-                </p>
-              </div>
-            </li>
-
-            <li class="step-item">
-              <div class="step-num">3</div>
-              <div>
-                <strong>Method 2 paragraph (similar depth, with comparison)</strong>
-                <p>
-                  Use a similar structure for the second method, but also explicitly compare it with Method 1.
-                </p>
-              </div>
-            </li>
-
-            <li class="step-item">
-              <div class="step-num">4</div>
-              <div>
-                <strong>Optional Method 3 / extra depth</strong>
-                <p>
-                  Briefly cover a third method or an extra dimension (e.g., cost, time, impact on users) to show breadth.
-                </p>
-              </div>
-            </li>
-
-            <li class="step-item">
-              <div class="step-num">5</div>
-              <div>
-                <strong>Conclusion (2–3 sentences)</strong>
-                <p>
-                  Weigh up which method(s) are most important overall, refer back to the question words (“assess”, “evaluate”) and justify your decision.
-                </p>
-              </div>
-            </li>
-          </ol>
-        </div>
-
-        <aside>
-          <div class="essay-box">
-            <div class="essay-box-header">
-              <span class="essay-label">Sample 9-mark skeleton</span>
-              <span>Command words: <strong>assess / evaluate</strong></span>
+    <!-- FRONT PAGE -->
+    <div class="page">
+        <h1 class="exam-title">Pearson Edexcel International Advanced Level</h1>
+        <div class="flex-row">
+            <h2 class="exam-subtitle">Information Technology<br>Unit 2: Web Development (WIT12/01)</h2>
+            <div style="text-align: right;">
+                <strong>Time: 3 hours</strong><br>
+                <strong>Total Marks: 80</strong>
             </div>
-            <p><span class="badge">Intro</span> Briefly define the topic and signpost the methods you will discuss.</p>
-            <p><span class="badge">P1</span> Method 1 &rarr; explain clearly, then assess strengths and limitations in relation to the question.</p>
-            <p><span class="badge">P2</span> Method 2 &rarr; similar depth, plus explicit comparison with Method 1.</p>
-            <p><span class="badge">P3</span> (Optional) third method or extra factor; keep it concise but evaluative.</p>
-            <p><span class="badge">Conc</span> Overall judgement that answers “How effective…?”, “To what extent…?”, “Which is most important…?” with justification.</p>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- SECTION 3: Sentence & paragraph scaffolds -->
-    <section id="scaffolds">
-      <header>
-        <div class="section-kicker">Section 3</div>
-        <h2 class="section-title">Reusable paragraph scaffolds</h2>
-        <p>These are “fill‑in‑the‑blanks” patterns you can adapt quickly in the exam for many IT topics.</p>
-      </header>
-
-      <div class="slides-grid">
-        <!-- Definition + explanation scaffold -->
-        <article class="slide-card">
-          <span class="slide-tag">Explain</span>
-          <div class="slide-label">Slide 5</div>
-          <h3 class="slide-heading">Definition + explanation</h3>
-          <p>
-            “<strong>[Method/Concept]</strong> is a method of <em>[testing/implementing/managing]</em> that involves
-            <em>[brief definition]</em>. It works by <em>[how it operates in steps]</em>, which means that <em>[result/outcome]</em>.”
-          </p>
-          <p>
-            Example (functionality testing):<br>
-            “<strong>Functionality testing</strong> is a method of website testing that checks whether each feature works against
-            the original requirements. It works by using prepared test data with expected results and checking forms, links and
-            sessions behave as specified, which helps to identify bugs before the site goes live.”
-          </p>
-        </article>
-
-        <!-- Strengths scaffold -->
-        <article class="slide-card">
-          <span class="slide-tag">Strengths</span>
-          <div class="slide-label">Slide 6</div>
-          <h3 class="slide-heading">Strengths / advantages</h3>
-          <p>
-            “One main <strong>advantage</strong> of <em>[method]</em> is that <em>[clear benefit]</em>. This is important because
-            <em>[link back to user / organisation / scenario]</em>. As a result, <em>[impact]</em>.”
-          </p>
-          <p>
-            Reusable phrases: “This is particularly useful when…”, “This reduces the risk that…”, “This leads to a more…”.
-          </p>
-        </article>
-
-        <!-- Limitations scaffold -->
-        <article class="slide-card">
-          <span class="slide-tag">Limitations</span>
-          <div class="slide-label">Slide 7</div>
-          <h3 class="slide-heading">Limitations / disadvantages</h3>
-          <p>
-            “However, a key <strong>limitation</strong> of <em>[method]</em> is that <em>[drawback]</em>. This means that
-            <em>[consequence]</em>, especially when <em>[condition/scenario]</em>. Therefore, on its own it may not be sufficient.”
-          </p>
-          <p>
-            Reusable phrases: “This can be time‑consuming because…”, “It may not detect…”, “It depends on…”.
-          </p>
-        </article>
-
-        <!-- Comparison scaffold -->
-        <article class="slide-card">
-          <span class="slide-tag">Compare</span>
-          <div class="slide-label">Slide 8</div>
-          <h3 class="slide-heading">Comparison between methods</h3>
-          <p>
-            “Compared with <em>[Method A]</em>, <em>[Method B]</em> is <em>[more/less]</em> effective at <em>[aspect]</em> because
-            <em>[reason]</em>. While <em>[Method A]</em> focuses on <em>[focus]</em>, <em>[Method B]</em> is better suited when
-            <em>[condition]</em>.”
-          </p>
-          <p>
-            This structure shows <strong>assessment</strong>, not just description, which is necessary for Level 3.
-          </p>
-        </article>
-
-        <!-- Judgement scaffold -->
-        <article class="slide-card">
-          <span class="slide-tag">Judgement</span>
-          <div class="slide-label">Slide 9</div>
-          <h3 class="slide-heading">Concluding judgement</h3>
-          <p>
-            “Overall, <em>[method]</em> is <em>[more/less]</em> important than <em>[other method]</em> for <em>[context]</em>
-            because <em>[main reason]</em>. However, the most effective approach is to <em>[combine / sequence methods]</em>,
-            since this ensures that <em>[balanced final impact]</em>.”
-          </p>
-          <p>
-            Command-word adaptors: “To some extent…”, “On balance…”, “In this scenario…”.
-          </p>
-        </article>
-
-        <!-- Evidence scaffold -->
-        <article class="slide-card">
-          <span class="slide-tag">Evidence</span>
-          <div class="slide-label">Slide 10</div>
-          <h3 class="slide-heading">Using evidence &amp; examples</h3>
-          <p>
-            “For example, if <em>[scenario from case study]</em>, then <em>[method]</em> would help because
-            <em>[specific link]</em>. This supports the view that <em>[mini‑judgement]</em>.”
-          </p>
-          <p>
-            Aim to include at least one concrete example per main paragraph, even if brief.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <!-- SECTION 4: Website testing question -->
-    <section id="testing">
-      <header>
-        <div class="section-kicker">Section 4</div>
-        <h2 class="section-title">Worked example: assessing website testing methods (9 marks)</h2>
-        <p>We will now apply the structure and scaffolds to the sample question on website testing.</p>
-      </header>
-
-      <div class="two-col" style="margin-bottom: var(--space-8);">
-        <div>
-          <h3 style="margin-bottom: var(--space-2);">The exam question</h3>
-          <p><strong>Q:</strong> Assess methods of website testing (cross‑browser, functionality, usability, code validation). Consider at least two methods. (9 marks)</p>
-
-          <h4 style="margin-top: var(--space-4); margin-bottom: var(--space-2);">Choosing methods</h4>
-          <p>
-            Many students lose time by trying to cover all four methods equally. For a 9‑mark answer, it is usually better to:
-          </p>
-          <ul class="mini-list">
-            <li>Pick <strong>two main methods</strong> to develop in depth.</li>
-            <li>Mention a <strong>third method more briefly</strong> to show breadth.</li>
-            <li>Use the others mainly for comparison in your assessment.</li>
-          </ul>
         </div>
-        <aside>
-          <div class="callout">
-            <div class="callout-title">Smart choice for this question</div>
-            <p>
-              A safe combination is:
-            </p>
-            <ul class="mini-list">
-              <li><strong>Functionality testing</strong> – clear link to requirements and bugs.</li>
-              <li><strong>Usability testing</strong> – focuses on real users and experience.</li>
-              <li>Plus brief references to <strong>cross‑browser</strong> and <strong>code validation</strong> in comparison and conclusion.</li>
+
+        <div class="instructions-box">
+            <h3>Instructions</h3>
+            <ul>
+                <li>Use black ink or ball-point pen.</li>
+                <li>Answer <strong>all</strong> questions.</li>
+                <li>Answer the questions requiring a written answer in the spaces provided.</li>
+                <li>In a real exam, you would carry out practical tasks on a computer workstation and save files. For this mock paper, write your code in the provided code boxes.</li>
+                <li>You must <strong>not</strong> use the internet during the examination.</li>
             </ul>
-          </div>
-        </aside>
-      </div>
-
-      <h3 style="margin-bottom: var(--space-3);">Slide set: from plan to full answer</h3>
-
-      <div class="slides-grid">
-        <!-- Slide 11: Quick plan -->
-        <article class="slide-card">
-          <div class="slide-label">Slide 11</div>
-          <h3 class="slide-heading">Planning grid (30–60 seconds)</h3>
-          <p>Draw a quick grid in the margin:</p>
-          <table>
-            <tr>
-              <th>Method</th>
-              <th>What / how</th>
-              <th>Advantages</th>
-              <th>Limitations</th>
-            </tr>
-            <tr>
-              <td>Functionality</td>
-              <td>Test vs requirements, use test data, check links, forms.</td>
-              <td>Finds bugs before launch.</td>
-              <td>Misses usability issues, depends on quality of test cases.</td>
-            </tr>
-            <tr>
-              <td>Usability</td>
-              <td>Observe real users; note where they struggle.</td>
-              <td>Reveals navigation and accessibility problems.</td>
-              <td>Time‑consuming, small samples, subjective.</td>
-            </tr>
-          </table>
-        </article>
-
-        <!-- Slide 12: Intro scaffold -->
-        <article class="slide-card">
-          <div class="slide-label">Slide 12</div>
-          <h3 class="slide-heading">Intro paragraph – scaffold</h3>
-          <p>
-            “<strong>Testing is essential</strong> to ensure that a website works correctly and provides a positive user experience
-            before it is released. Two important methods are <em>functionality testing</em>, which checks features against the
-            specification, and <em>usability testing</em>, which focuses on how real users interact with the site. These methods
-            identify different types of problems and therefore have different strengths and limitations.”
-          </p>
-          <p class="slide-counter">Level 3 feature: clear focus and signposting of methods.</p>
-        </article>
-
-        <!-- Slide 13: Method 1 paragraph scaffold -->
-        <article class="slide-card">
-          <span class="slide-tag">Method 1</span>
-          <div class="slide-label">Slide 13</div>
-          <h3 class="slide-heading">Method 1: functionality testing</h3>
-          <p>
-            “<strong>Functionality testing</strong> involves checking that each feature of the website behaves as specified in the
-            original requirements. Testers use <em>prepared test data</em> with expected outputs to try out forms, links, sessions
-            and cookies, recording whether the actual results match what should happen. This is a major advantage because it
-            allows developers to find and fix logical errors, broken links or calculation mistakes <strong>before</strong> the
-            website goes live, reducing the risk of serious failures for users.”
-          </p>
-        </article>
-
-        <!-- Slide 14: Method 1 evaluation -->
-        <article class="slide-card">
-          <span class="slide-tag">Evaluate</span>
-          <div class="slide-label">Slide 14</div>
-          <h3 class="slide-heading">Evaluating functionality testing</h3>
-          <p>
-            “However, functionality testing <strong>only checks what has been specified</strong>. If the requirements are incomplete,
-            or if testers do not think of realistic edge cases, important problems may be missed. For example, the form may
-            correctly accept and store valid data but still confuse users if the layout or error messages are unclear. This
-            means functionality testing alone cannot guarantee a good user experience.”
-          </p>
-          <p class="slide-counter">Level 3 feature: links limitation back to the question using an example.</p>
-        </article>
-
-        <!-- Slide 15: Method 2 explanation -->
-        <article class="slide-card">
-          <span class="slide-tag">Method 2</span>
-          <div class="slide-label">Slide 15</div>
-          <h3 class="slide-heading">Method 2: usability testing</h3>
-          <p>
-            “<strong>Usability testing</strong> focuses on <strong>observing real users</strong> attempting typical tasks, such as finding
-            a product or completing an order form. Testers watch where users hesitate, click on the wrong area or fail to
-            complete the task, and may ask them to think aloud. This method is valuable because it reveals problems with
-            navigation, layout and accessibility that would not appear when an experienced developer uses the site.”
-          </p>
-        </article>
-
-        <!-- Slide 16: Method 2 evaluation & comparison -->
-        <article class="slide-card">
-          <span class="slide-tag">Compare</span>
-          <div class="slide-label">Slide 16</div>
-          <h3 class="slide-heading">Evaluating usability testing</h3>
-          <p>
-            “Compared with functionality testing, usability testing is <strong>better at identifying issues from the user’s
-            perspective</strong>. A shopping cart that passes all functional tests may still cause users to abandon their basket if
-            the ‘checkout’ button is hard to find or the font is too small. On the other hand, usability testing can be
-            <strong>time‑consuming and expensive</strong> because it requires recruiting participants and analysing qualitative
-            feedback, and a small sample might not represent all users.”
-          </p>
-        </article>
-
-        <!-- Slide 17: Bringing in other methods -->
-        <article class="slide-card">
-          <span class="slide-tag">Breadth</span>
-          <div class="slide-label">Slide 17</div>
-          <h3 class="slide-heading">Referring to other methods</h3>
-          <p>
-            “Other testing methods can support these approaches. <strong>Cross‑browser testing</strong> checks that pages display
-            and behave correctly in different browsers and on mobile devices, which is important because CSS and JavaScript may
-            render differently. <strong>Code validation</strong> using tools such as HTML or CSS validators helps ensure that the
-            underlying code meets standards, reducing the chance of inconsistent rendering or accessibility problems.”
-          </p>
-          <p class="slide-counter">Short references like this show breadth without writing four full paragraphs.</p>
-        </article>
-
-        <!-- Slide 18: Conclusion paragraph -->
-        <article class="slide-card">
-          <span class="slide-tag">Conclusion</span>
-          <div class="slide-label">Slide 18</div>
-          <h3 class="slide-heading">Model conclusion</h3>
-          <p>
-            “Overall, functionality and usability testing <strong>complement each other</strong> when assessing a website. Functionality
-            testing is essential to ensure the site meets its specified requirements and to remove obvious bugs, but it does not
-            show whether typical users can actually complete tasks easily. Usability testing adds this perspective but may be
-            limited by cost and sample size. Therefore, the most effective strategy is to combine automated methods such as code
-            validation and cross‑browser tools with manual functionality and usability testing, so that different types of
-            problems are identified before the website is launched.”
-          </p>
-          <p class="slide-counter">Level 3 feature: balanced judgement and clear summary linked to the question.</p>
-        </article>
-      </div>
-
-      <div class="callout" style="margin-top: var(--space-6);">
-        <div class="callout-title">Check your answer against the levels</div>
-        <ul class="mini-list">
-          <li><span class="level-tag"><span>Lvl 1</span></span> Did I just list methods with basic definitions?</li>
-          <li><span class="level-tag"><span>Lvl 2</span></span> Did I explain methods with some advantages/limitations, but little comparison or judgement?</li>
-          <li><span class="level-tag"><span>Lvl 3</span></span> Did I develop explanations, compare methods, and give a justified overall conclusion?</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- SECTION 5: Adapting to other IT topics -->
-    <section id="other-topics">
-      <header>
-        <div class="section-kicker">Section 5</div>
-        <h2 class="section-title">Reusing the pattern for other IT topics</h2>
-        <p>The same essay structure works for many specification areas, as long as you switch in the correct technical details.</p>
-      </header>
-
-      <div class="grid-3">
-        <!-- Security policies -->
-        <article class="slide-card">
-          <div class="slide-label">Slide 19</div>
-          <h3 class="slide-heading">Assessing security measures</h3>
-          <p>
-            Example question: “Assess the effectiveness of different methods organisations can use to protect their network
-            from security threats.”
-          </p>
-          <p>
-            Possible methods: <strong>firewalls</strong>, <strong>user access levels</strong>, <strong>encryption</strong>.
-          </p>
-          <p>
-            Use the same pattern: definition/explanation, advantages, limitations, comparison, judgement.
-          </p>
-        </article>
-
-        <!-- Backup strategies -->
-        <article class="slide-card">
-          <div class="slide-label">Slide 20</div>
-          <h3 class="slide-heading">Evaluating backup strategies</h3>
-          <p>
-            Example question: “Evaluate different backup strategies a company could use to protect its data.”
-          </p>
-          <p>
-            Methods: <strong>full backup</strong>, <strong>incremental backup</strong>, <strong>off‑site/cloud backup</strong>.
-          </p>
-          <p>
-            Discuss frequency, storage cost, restore time, reliability; then judge which mix is most suitable in the scenario.
-          </p>
-        </article>
-
-        <!-- Network topologies -->
-        <article class="slide-card">
-          <div class="slide-label">Slide 21</div>
-          <h3 class="slide-heading">Comparing network topologies</h3>
-          <p>
-            Example question: “Discuss the suitability of different network topologies for a small business.”
-          </p>
-          <p>
-            Methods/options: <strong>star</strong>, <strong>bus</strong>, <strong>mesh</strong>.</p>
-          <p>
-            Structure by: <em>reliability</em>, <em>cost</em>, <em>ease of troubleshooting</em>, <em>scalability</em>; then conclude.
-          </p>
-        </article>
-
-        <!-- Data validation vs verification -->
-        <article class="slide-card">
-          <div class="slide-label">Slide 22</div>
-          <h3 class="slide-heading">Validation vs verification</h3>
-          <p>
-            Example question: “Assess the importance of both validation and verification when entering customer data into an
-            information system.”
-          </p>
-          <p>
-            Methods: <strong>range / length / format checks</strong> vs <strong>double entry / proofreading</strong>.
-          </p>
-          <p>
-            Compare which catches which errors and the cost/time trade‑off.
-          </p>
-        </article>
-
-        <!-- Project management methodologies -->
-        <article class="slide-card">
-          <div class="slide-label">Slide 23</div>
-          <h3 class="slide-heading">Project management methods</h3>
-          <p>
-            Example question: “Evaluate the use of different project management methodologies for developing an information
-            system.”
-          </p>
-          <p>
-            Methods: <strong>waterfall</strong> vs <strong>agile</strong> (e.g., Scrum).
-          </p>
-          <p>
-            Compare flexibility, documentation, user involvement, risk of late changes.
-          </p>
-        </article>
-
-        <!-- Data collection methods -->
-        <article class="slide-card">
-          <div class="slide-label">Slide 24</div>
-          <h3 class="slide-heading">Methods of data collection</h3>
-          <p>
-            Example question: “Assess methods of collecting user requirements for a new system.”
-          </p>
-          <p>
-            Methods: <strong>interviews</strong>, <strong>questionnaires</strong>, <strong>observation</strong>.
-          </p>
-          <p>
-            Discuss depth vs breadth, time, quality of data and bias; then judge which are most suitable in the scenario.
-          </p>
-        </article>
-      </div>
-
-      <div class="key-phrase">
-        Once you have a reliable <strong>essay pattern</strong>, exam revision becomes “swap in the right IT vocabulary and
-        examples” rather than “reinvent the structure every time”.
-      </div>
-    </section>
-
-    <!-- SECTION 6: Level 1 → 3 transformations -->
-    <section id="transformations">
-      <header>
-        <div class="section-kicker">Section 6</div>
-        <h2 class="section-title">Transforming Level 1 sentences into Level 3 paragraphs</h2>
-        <p>Use these before‑and‑after examples to see what “developed” actually looks like on the page.</p>
-      </header>
-
-      <div class="two-col">
-        <div>
-          <h3 style="margin-bottom: var(--space-2);">Example 1: functionality testing</h3>
-          <div class="essay-box">
-            <div class="essay-box-header"><span class="essay-label">Level 1 style</span></div>
-            <p>
-              “Functionality testing checks if the website works. It is important because you can find errors.”
-            </p>
-          </div>
-
-          <div class="essay-box" style="margin-top: var(--space-3);">
-            <div class="essay-box-header"><span class="essay-label">Developed Level 3 style</span></div>
-            <p>
-              “Functionality testing involves checking each feature of the website against the agreed specification using test
-              data with known expected results. For example, a tester might submit valid and invalid data to an online order
-              form and check that only valid orders are stored and that clear error messages appear for incorrect inputs. This
-              is important because it helps to identify logical errors and broken processes before real customers use the site,
-              reducing the risk of lost orders or incorrect data being stored.”
-            </p>
-          </div>
         </div>
 
-        <div>
-          <h3 style="margin-bottom: var(--space-2);">Example 2: usability testing</h3>
-          <div class="essay-box">
-            <div class="essay-box-header"><span class="essay-label">Level 1 style</span></div>
-            <p>
-              “Usability testing is when users test the website. It is good to see if they like it.”
-            </p>
-          </div>
-
-          <div class="essay-box" style="margin-top: var(--space-3);">
-            <div class="essay-box-header"><span class="essay-label">Developed Level 3 style</span></div>
-            <p>
-              “Usability testing means watching typical users try to complete realistic tasks on the website, such as finding a
-              product or booking an appointment. Testers record where users hesitate, click the wrong links or fail to
-              complete the task. This goes beyond simply asking if they ‘like’ the site, because it reveals hidden navigation
-              problems and accessibility issues that developers might miss, leading to targeted design changes that improve the
-              overall user experience.”
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div class="callout" style="margin-top: var(--space-6);">
-        <div class="callout-title">Spot the differences</div>
-        <ul class="mini-list">
-          <li>Developed answers use <strong>specific details</strong> (test data, error messages, tasks) rather than vague words (“it works”).</li>
-          <li>They usually link to <strong>consequences</strong> for users or organisations (“lost orders”, “navigation problems”).</li>
-          <li>They often include a brief <strong>example</strong> from the scenario, not just generic statements.</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- SECTION 7: Code-style templates -->
-    <section id="templates">
-      <header>
-        <div class="section-kicker">Section 7</div>
-        <h2 class="section-title">Copy‑pasteable essay “code” templates</h2>
-        <p>Think of these as pseudo‑code for your writing. In the exam, you mentally paste them and fill in the IT‑specific parts.</p>
-      </header>
-
-      <div class="code-block">
-        <span class="code-comment">// Template: generic "Assess methods of X" 9-mark essay</span>
-
-<pre><code><span class="code-key">INTRO:</span>
-&quot;[Topic] is important because [overall reason linked to scenario].
-In order to [goal], organisations can use several methods, including [Method A] and [Method B].
-These methods identify different types of [issues/risks], so it is important to assess how effective each one is.&quot;
-
-<span class="code-key">PARAGRAPH 1 - METHOD A:</span>
-Define &amp; explain:
-&quot;[Method A] is a method of [testing/managing] that involves [clear explanation of how it works].
-For example, [mini scenario or detail].&quot;
-
-Assess:
-&quot;One advantage of [Method A] is that [benefit], which means that [consequence for users/org].
-However, it is limited because [drawback], so on its own it may not [fully achieve goal].&quot;
-
-<span class="code-key">PARAGRAPH 2 - METHOD B:</span>
-Define &amp; explain:
-&quot;In contrast, [Method B] focuses on [different aspect].
-It works by [steps/process], which allows [outcome].&quot;
-
-Assess + compare:
-&quot;Compared with [Method A], it is more/less effective at [aspect] because [reason].
-On the other hand, [limitation], which can be a problem when [scenario].&quot;
-
-<span class="code-key">OPTIONAL PARAGRAPH 3 - EXTRA METHOD/FACTOR:</span>
-&quot;Another relevant method/factor is [Method C / consideration], which [brief explanation and one strength
-+ one limitation].&quot;
-
-<span class="code-key">CONCLUSION:</span>
-&quot;Overall, [Method A / B] is most important for [question focus] because [main reason].
-However, the most effective approach is usually to combine [methods] so that [summary of how they
-together address different issues].&quot;</code></pre>
-      </div>
-
-      <p style="margin-top: var(--space-4);">
-        Practise by writing your own answer using the code above for different questions, then highlight where you have:
-      </p>
-      <ul class="mini-list">
-        <li>Explained methods accurately using correct IT terminology.</li>
-        <li>Given at least one specific example per method.</li>
-        <li>Included advantages <em>and</em> limitations, plus a final justified judgement.</li>
-      </ul>
-    </section>
-
-    <!-- SECTION 8: Timing and exam technique -->
-    <section id="checklist">
-      <header>
-        <div class="section-kicker">Section 8</div>
-        <h2 class="section-title">Timing, checkpoints and last‑minute checklist</h2>
-        <p>Even a strong writer can lose marks through poor timing. Use these checkpoints in the exam.</p>
-      </header>
-
-      <div class="two-col">
-        <div>
-          <h3 style="margin-bottom: var(--space-2);">Timing for a 9‑mark essay</h3>
-          <ul class="mini-list">
-            <li><strong>1 minute:</strong> Underline key words (topic + command word + number of methods).</li>
-            <li><strong>1 minute:</strong> Quick 2×2 planning grid for methods (what/how, pros, cons).</li>
-            <li><strong>6–7 minutes:</strong> Write intro + two developed paragraphs + short conclusion.</li>
-            <li><strong>1 minute:</strong> Fast check: calculation, terminology, judgement.</li>
-          </ul>
-
-          <h3 style="margin-top: var(--space-4); margin-bottom: var(--space-2);">Command word decoder</h3>
-          <ul class="mini-list">
-            <li><strong>Describe</strong> – say what it is like, no judgement needed.</li>
-            <li><strong>Explain</strong> – say what and why, link cause to effect.</li>
-            <li><strong>Assess / Evaluate</strong> – explain, then weigh up pros/cons and give a justified opinion.</li>
-            <li><strong>Discuss</strong> – present different sides and reach a conclusion.</li>
-          </ul>
+        <div class="instructions-box">
+            <h3>Information</h3>
+            <ul>
+                <li>The total mark for this paper is <strong>80</strong>.</li>
+                <li>The marks for each question are shown in brackets - use this as a guide as to how much time to spend on each question.</li>
+            </ul>
         </div>
 
-        <aside>
-          <div class="callout">
-            <div class="callout-title">Final 5‑point checklist before you move on</div>
-            <ol class="mini-list">
-              <li>Have I <strong>named and defined</strong> each method accurately?</li>
-              <li>Have I explained <strong>how</strong> each method works, not just what it is?</li>
-              <li>Have I given at least one <strong>advantage</strong> and one <strong>limitation</strong> for each main method?</li>
-              <li>Have I <strong>compared</strong> methods or shown how they complement each other?</li>
-              <li>Have I written a <strong>clear conclusion</strong> that answers the exact question?</li>
-            </ol>
-          </div>
-        </aside>
-      </div>
+        <div class="instructions-box">
+            <h3>Advice</h3>
+            <ul>
+                <li>Read each question carefully before you start to answer it.</li>
+                <li>Try to answer every question.</li>
+                <li>Check your answers if you have time at the end.</li>
+            </ul>
+        </div>
 
-      <footer>
-        Built as a single‑page, scrollable “slide deck” so you can revise extended IT essays on any device.
-      </footer>
-    </section>
-  </div>
+        <div class="turn-over">Turn over &#9658;</div>
+    </div>
+
+    <!-- SECTION A -->
+    <div class="page">
+        <div class="section-header">
+            <h2>SECTION A</h2>
+            <p><strong>You are advised to spend about 60 minutes on this section.<br>Answer ALL questions in this section.</strong></p>
+        </div>
+
+        <!-- Question 1 -->
+        <div class="question-container">
+            <div class="q-number">1</div>
+            <div class="q-content">
+                <p>HTML is used to structure web pages and provide semantic meaning.</p>
+                
+                <p>(a) Global attributes can be used on any HTML element.</p>
+                <p>State <strong>one</strong> example of a global attribute.</p>
+                <textarea class="answer-box" rows="1"></textarea>
+                <span class="marks">(1)</span>
+                
+                <div style="clear: both; margin-bottom: 30px;"></div>
+
+                <p>(b) Web forms use different input types to gather data.</p>
+                <p>State what validation happens automatically when an <code>&lt;input type="email"&gt;</code> is submitted by a user.</p>
+                <textarea class="answer-box" rows="2"></textarea>
+                <span class="marks">(1)</span>
+
+                <div style="clear: both; margin-bottom: 30px;"></div>
+
+                <p>(c) Semantic HTML helps define the structure of a web page.</p>
+                <p>Explain <strong>one</strong> difference between the <code>&lt;div&gt;</code> and <code>&lt;section&gt;</code> tags.</p>
+                <textarea class="answer-box" rows="3"></textarea>
+                <span class="marks">(2)</span>
+
+                <div style="clear: both; margin-bottom: 30px;"></div>
+
+                <p>(d) Figure 1 shows how an image should be embedded in a web page. However, the image does not display as intended because there are <strong>two</strong> errors in the HTML code.</p>
+                
+<pre><code>5  &lt;!-- Displaying the company logo --&gt;
+6  &lt;image href="logo.png"&gt;
+</code></pre>
+                <div class="figure-label">Figure 1</div>
+
+                <p>Amend the code to correct the <strong>two</strong> errors and add an appropriate attribute for users who use screen readers.</p>
+                <p>Write your amended code below.</p>
+                <textarea class="code-box" rows="3"></textarea>
+                <span class="marks">(2)</span>
+
+                <div style="clear: both; margin-bottom: 30px;"></div>
+
+                <p>(e) A web page needs to display a definition list for web technologies.</p>
+                <p>The list needs to define 'HTML' as 'Hypertext Markup Language' and 'CSS' as 'Cascading Style Sheets'.</p>
+                <p>Write the HTML code to create this definition list.</p>
+                <textarea class="code-box" rows="8"></textarea>
+                <span class="marks">(3)</span>
+                <p style="text-align: right; font-weight: bold; margin-top: 15px;">(Total for Question 1 = 9 marks)</p>
+            </div>
+        </div>
+        <div class="turn-over">Turn over &#9658;</div>
+    </div>
+
+    <!-- Question 2 -->
+    <div class="page">
+        <div class="question-container">
+            <div class="q-number">2</div>
+            <div class="q-content">
+                <p>CSS is used to style HTML elements and control web page layout.</p>
+                
+                <p>(a) A developer uses an external stylesheet saved in a folder named <code>css</code>.</p>
+                <p>Explain <strong>one</strong> reason why relative paths are preferred over absolute paths when linking an external style sheet during development.</p>
+                <textarea class="answer-box" rows="3"></textarea>
+                <span class="marks">(2)</span>
+
+                <div style="clear: both; margin-bottom: 30px;"></div>
+
+                <p>(b) Figure 2 shows a CSS class applied to an interactive element.</p>
+<pre><code>10  .card-feature {
+11      transition: transform 0.5s ease-in-out;
+12  }
+13  .card-feature:hover {
+14      transform: scale(1.1) translateY(-10px);
+15  }
+</code></pre>
+                <div class="figure-label">Figure 2</div>
+                <p>Describe the visual effect this CSS code has on the element when the user's mouse pointer hovers over it.</p>
+                <textarea class="answer-box" rows="3"></textarea>
+                <span class="marks">(3)</span>
+
+                <div style="clear: both; margin-bottom: 30px;"></div>
+
+                <p>(c) A web page contains a form input that needs to be formatted using CSS.</p>
+                <p>The input must have:</p>
+                <ul style="margin-top: 5px;">
+                    <li>padding of 15 pixels on all sides</li>
+                    <li>rounded corners with a radius of 5 pixels</li>
+                    <li>a solid blue border that is 2 pixels thick</li>
+                </ul>
+                <p>Write the CSS code to implement these requirements for an element with the class <code>.form-text</code>.</p>
+                <textarea class="code-box" rows="6"></textarea>
+                <span class="marks">(2)</span>
+
+                <div style="clear: both; margin-bottom: 30px;"></div>
+
+                <p>(d) A developer is using the CSS box model to style a container.</p>
+                <p>The container has the following CSS applied:</p>
+<pre><code>.container {
+    width: 300px;
+    padding: 20px;
+    margin: 10px;
+    border: 5px solid black;
+}
+</code></pre>
+                <p>Calculate the total rendered width (in pixels) of the <code>.container</code> element. Show how you arrived at your answer.</p>
+                <textarea class="answer-box" rows="3"></textarea>
+                <span class="marks">(4)</span>
+                
+                <p style="text-align: right; font-weight: bold; margin-top: 15px;">(Total for Question 2 = 11 marks)</p>
+            </div>
+        </div>
+        <div class="turn-over">Turn over &#9658;</div>
+    </div>
+
+    <!-- Question 3 -->
+    <div class="page">
+        <div class="question-container">
+            <div class="q-number">3</div>
+            <div class="q-content">
+                <p>JavaScript provides interactivity and dynamic functionality for web pages.</p>
+                
+                <p>(a) Figure 3 shows a JavaScript array and a loop used to calculate a value.</p>
+<pre><code>10  let temperatures = [12, 15, 14, 18];
+11  let total = 0;
+12  
+13  for(let i = 0; i &lt; temperatures.length; i++) {
+14      if (temperatures[i] &gt; 14) {
+15          total = total + temperatures[i];
+16      }
+17  }
+18  console.log("Result: " + total);
+</code></pre>
+                <div class="figure-label">Figure 3</div>
+                <p>Trace the code and state the exact output produced on line 18.</p>
+                <textarea class="answer-box" rows="2"></textarea>
+                <span class="marks">(2)</span>
+
+                <div style="clear: both; margin-bottom: 30px;"></div>
+
+                <p>(b) The Document Object Model (DOM) is an essential concept in web development.</p>
+                <p>Explain how JavaScript uses the DOM to update content in the browser window.</p>
+                <textarea class="answer-box" rows="3"></textarea>
+                <span class="marks">(2)</span>
+
+                <div style="clear: both; margin-bottom: 30px;"></div>
+
+                <p>(c) A web page has an empty <code>&lt;div id="messageBox"&gt;&lt;/div&gt;</code>.</p>
+                <p>Write a JavaScript function named <code>showWelcome</code> that will:</p>
+                <ul style="margin-top: 5px;">
+                    <li>Retrieve the <code>messageBox</code> element.</li>
+                    <li>Change its internal text to "Welcome to the site!".</li>
+                    <li>Change its background colour to yellow.</li>
+                </ul>
+                <textarea class="code-box" rows="8"></textarea>
+                <span class="marks">(3)</span>
+
+                <div style="clear: both; margin-bottom: 30px;"></div>
+
+                <p>(d) A form requires users to create a secure password.</p>
+                <p>Write a JavaScript function named <code>checkPassword</code> that will be called when the form is submitted.</p>
+                <p>The function must:</p>
+                <ul style="margin-top: 5px;">
+                    <li>Read the value from an input field with the ID <code>pwdInput</code>.</li>
+                    <li>Check if the length of the password is less than 8 characters.</li>
+                    <li>If it is less than 8 characters, use an alert to display "Password too short" and return <code>false</code>.</li>
+                    <li>Otherwise, return <code>true</code>.</li>
+                </ul>
+                <textarea class="code-box" rows="10"></textarea>
+                <span class="marks">(4)</span>
+                
+                <p style="text-align: right; font-weight: bold; margin-top: 15px;">(Total for Question 3 = 11 marks)</p>
+                <div style="text-align: center; font-weight: bold; margin-top: 30px; border-bottom: 2px solid #000; padding-bottom: 10px;">
+                    TOTAL FOR SECTION A = 31 MARKS
+                </div>
+            </div>
+        </div>
+        <div class="turn-over">Turn over &#9658;</div>
+    </div>
+
+    <!-- SECTION B -->
+    <div class="page">
+        <div class="section-header">
+            <h2>SECTION B</h2>
+            <p><strong>You are advised to spend about 120 minutes on this section.<br>Answer ALL questions in this section.</strong></p>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="question-container">
+            <div class="q-number">4</div>
+            <div class="q-content">
+                <p><strong>Ocean Protect</strong> is a marine conservation charity. They need a new responsive web page about coral reefs.</p>
+                <p>A mock-up and a style guide have been provided for screen sizes less than 600 pixels (mobile) and 600 pixels or more (desktop).</p>
+                
+                <div class="mock-up-box">
+                    <h3>Overall Page Requirements</h3>
+                    <ul style="margin-top: 5px;">
+                        <li>Use HTML5 semantic elements to define the structure.</li>
+                        <li>Use a responsive layout with a CSS breakpoint targeting screens at 600 pixels and above.</li>
+                        <li>Use <strong>Verdana</strong> font family for the whole page.</li>
+                    </ul>
+
+                    <h3 style="margin-top: 20px;">Web Design Style Guide</h3>
+                    <p><strong>Header & Navigation</strong></p>
+                    <ul style="margin-top: 5px;">
+                        <li>Header background colour: Deep Sky Blue (<code>#00BFFF</code>).</li>
+                        <li>Main heading text: "Save Our Reefs", centre-aligned, font size 28px.</li>
+                        <li>Navigation bar should sit immediately below the header. Background: Navy (<code>#000080</code>).</li>
+                        <li>Navigation links must be white (<code>#FFFFFF</code>) and have the underline removed.</li>
+                    </ul>
+
+                    <p><strong>Article Structure (All devices)</strong></p>
+                    <ul style="margin-top: 5px;">
+                        <li>An article containing a subheading "Why Coral Matters" and a paragraph of text.</li>
+                        <li>Subheading should be left-aligned.</li>
+                        <li>Include an image of a coral reef with the source <code>coral.jpg</code>. Ensure it has appropriate alt text.</li>
+                    </ul>
+
+                    <p><strong>Responsive Layout Rules</strong></p>
+                    <ul style="margin-top: 5px; margin-bottom: 0;">
+                        <li><strong>Less than 600 pixels (Mobile):</strong><br>
+                            The image should have a width of 100% and appear above the text paragraph.
+                        </li>
+                        <li style="margin-top: 10px;"><strong>600 pixels and over (Desktop):</strong><br>
+                            The image should have a width of 300 pixels and be floated to the right of the text paragraph. The text should wrap around the left of the image.
+                        </li>
+                    </ul>
+                </div>
+
+                <p>Write the HTML and CSS code to develop a prototype responsive web page for <strong>Ocean Protect</strong> using the requirements provided above.</p>
+                
+                <p><strong>HTML Code:</strong></p>
+                <textarea class="code-box" rows="18"></textarea>
+                
+                <p><strong>CSS Code:</strong></p>
+                <textarea class="code-box" rows="20"></textarea>
+
+                <span class="marks" style="float:none; display:block; text-align:right; margin-top: 10px;">(20)</span>
+                <p style="text-align: right; font-weight: bold;">(Total for Question 4 = 20 marks)</p>
+            </div>
+        </div>
+        <div class="turn-over">Turn over &#9658;</div>
+    </div>
+
+    <!-- Question 5 -->
+    <div class="page">
+        <div class="question-container">
+            <div class="q-number">5</div>
+            <div class="q-content">
+                <p>Ocean Protect wants to improve the functionality of its donation and membership page.</p>
+                <p>They want to implement a registration feature that validates a custom "Membership ID" and calculates donation rewards.</p>
+                
+                <p>An automated JavaScript method must run when the <strong>"Register Donation"</strong> button is clicked. The method must:</p>
+
+                <ul style="margin-top: 5px;">
+                    <li>Read the inputted "Membership ID" from a text field with the ID <code>memId</code>.</li>
+                    <li>Use a <strong>regular expression</strong> to validate that the Membership ID is in the exact format:
+                        <ul style="margin-top: 5px;">
+                            <li>Exactly 2 uppercase letters</li>
+                            <li>Followed by a single hyphen ( - )</li>
+                            <li>Followed by exactly 3 digits</li>
+                            <li><em>Example of valid ID: AB-123</em></li>
+                        </ul>
+                    </li>
+                    <li>Read the donation amount from an input field with the ID <code>amount</code>.</li>
+                    <li>Ensure the donation amount is greater than 0.</li>
+                    <li>If the ID is invalid OR the amount is 0 or less, display an appropriate error message inside a <code>&lt;div id="status"&gt;</code> and stop execution.</li>
+                    <li>If valid, display the following string in the <code>status</code> div:<br>
+                        <em>"Thank you member [Membership ID] for your donation of $[amount]"</em>
+                    </li>
+                    <li>If the donation amount is 50 or more, dynamically create an <code>&lt;img&gt;</code> element with the source <code>gold-star.png</code> and append it inside the <code>status</code> div.</li>
+                </ul>
+
+                <p>Write the JavaScript code to complete this prototype.</p>
+                <p><em>Note: You should add comments to your code to explain how it works.</em></p>
+
+                <textarea class="code-box" rows="25"></textarea>
+
+                <span class="marks" style="float:none; display:block; text-align:right; margin-top: 10px;">(20)</span>
+                <p style="text-align: right; font-weight: bold;">(Total for Question 5 = 20 marks)</p>
+            </div>
+        </div>
+        <div class="turn-over">Turn over &#9658;</div>
+    </div>
+
+    <!-- Question 6 -->
+    <div class="page">
+        <div class="question-container">
+            <div class="q-number">6</div>
+            <div class="q-content">
+                <p>When designing websites for public organisations like Ocean Protect, web developers must ensure the site is accessible to the widest possible audience.</p>
+                
+                <p>Evaluate the importance of incorporating web accessibility principles (such as those in the Web Content Accessibility Guidelines - WCAG) and usability features when developing modern web pages.</p>
+                <p>In your answer, you should consider:</p>
+                <ul style="margin-top: 5px;">
+                    <li>The use of semantic HTML and WAI-ARIA (Accessible Rich Internet Applications).</li>
+                    <li>How intuitive navigation systems benefit different types of users.</li>
+                    <li>The impact on users who rely on assistive technologies.</li>
+                </ul>
+
+                <textarea class="answer-box" rows="22"></textarea>
+                <span class="marks" style="float:none; display:block; text-align:right; margin-top: 10px;">(9)</span>
+
+                <p style="text-align: right; font-weight: bold; margin-top: 20px;">(Total for Question 6 = 9 marks)</p>
+                
+                <div style="text-align: center; font-weight: bold; margin-top: 40px; border-top: 2px solid #000; padding-top: 10px;">
+                    <p>TOTAL FOR SECTION B = 49 MARKS</p>
+                    <p>TOTAL FOR PAPER = 80 MARKS</p>
+                    <p style="margin-top: 30px;"><strong>END OF EXAM PAPER</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
 </body>
 </html>
